@@ -69,119 +69,21 @@
   width: 45px !important;
   min-width: 45px !important;
 }
-    .title-bar {
-    cursor: grab;
-    user-select: none;
-  }
-  .title-bar:active {
-    cursor: grabbing;
-  }
-  .resize-handle {
-    position: absolute;
-    z-index: 10;
-  }
-  .resize-n  { top: -4px; left: 6px; right: 6px; height: 8px; cursor: ns-resize; }
-  .resize-s  { bottom: -4px; left: 6px; right: 6px; height: 8px; cursor: ns-resize; }
-  .resize-e  { right: -4px; top: 6px; bottom: 6px; width: 8px; cursor: ew-resize; }
-  .resize-w  { left: -4px; top: 6px; bottom: 6px; width: 8px; cursor: ew-resize; }
-  .resize-nw { top: -4px; left: -4px; width: 10px; height: 10px; cursor: nwse-resize; }
-  .resize-ne { top: -4px; right: -4px; width: 10px; height: 10px; cursor: nesw-resize; }
-  .resize-sw { bottom: -4px; left: -4px; width: 10px; height: 10px; cursor: nesw-resize; }
-  .resize-se { bottom: -4px; right: -4px; width: 10px; height: 10px; cursor: nwse-resize; }
   </style>
 </head>
 <body>
   <div class="window glass active" style="max-width: 450px; --w7-w-bg: #c42b2b; --w7-title-c: #146b3a; --w7-wct_close-bg: linear-gradient(#6ec488, #2e8b57 50%, #146b3a 50%); color: #146b3a;">
     <div class="title-bar">
-      <div class="title-bar-text">birb</div>
+      <div class="title-bar-text">OH NOES!</div>
       <div class="title-bar-controls">
         <button aria-label="Close"></button>
       </div>
     </div>
     <div class="window-body has-space">
-      <h2 class="instruction instruction-primary">fuck this shit</h2>
-    <p>wfuck7</p>
+    
+      <h2 class="instruction instruction-primary">fuck ts</h2>
+      <p>ts is so awful</p>
     </div>
   </div>
-  <script>
-  let topZ = 100;
-
-function initWindow(win) {
-  // Bring window to front on click
-  win.addEventListener('mousedown', () => {
-    document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
-    win.classList.add('active');
-    win.style.zIndex = ++topZ;
-  });
-
-  // Title bar dragging
-  const titleBar = win.querySelector('.title-bar');
-  if (titleBar) {
-    titleBar.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.title-bar-controls') || win.dataset.maximized === 'true') return;
-      e.preventDefault();
-      const rect = win.getBoundingClientRect();
-      const offsetX = e.clientX - rect.left;
-      const offsetY = e.clientY - rect.top;
-
-      function onDrag(ev) {
-        win.style.left = (ev.clientX - offsetX) + 'px';
-        win.style.top = (ev.clientY - offsetY) + 'px';
-      }
-      function stopDrag() {
-        document.removeEventListener('mousemove', onDrag);
-        document.removeEventListener('mouseup', stopDrag);
-      }
-      document.addEventListener('mousemove', onDrag);
-      document.addEventListener('mouseup', stopDrag);
-    });
-  }
-
-  // Create and attach the 8 .resizer handles matching your CSS
-  ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se'].forEach(dir => {
-    const resizer = document.createElement('div');
-    resizer.className = `resizer ${dir}`;
-    win.appendChild(resizer);
-
-    resizer.addEventListener('mousedown', (e) => {
-      if (win.dataset.maximized === 'true') return;
-      e.preventDefault();
-      e.stopPropagation();
-
-      const rect = win.getBoundingClientRect();
-      const startX = e.clientX, startY = e.clientY;
-      const startW = rect.width, startH = rect.height;
-      const startL = rect.left, startT = rect.top;
-
-      function onResize(ev) {
-        const dx = ev.clientX - startX;
-        const dy = ev.clientY - startY;
-
-        if (dir.includes('e')) win.style.width = Math.max(180, startW + dx) + 'px';
-        if (dir.includes('s')) win.style.height = Math.max(110, startH + dy) + 'px';
-        if (dir.includes('w')) {
-          const newW = Math.max(180, startW - dx);
-          win.style.width = newW + 'px';
-          win.style.left = (startL + (startW - newW)) + 'px';
-        }
-        if (dir.includes('n')) {
-          const newH = Math.max(110, startH - dy);
-          win.style.height = newH + 'px';
-          win.style.top = (startT + (startH - newH)) + 'px';
-        }
-      }
-
-      function stopResize() {
-        document.removeEventListener('mousemove', onResize);
-        document.removeEventListener('mouseup', stopResize);
-      }
-      document.addEventListener('mousemove', onResize);
-      document.addEventListener('mouseup', stopResize);
-    });
-  });
-}
-
-document.querySelectorAll('.window').forEach(initWindow);
-</script>
 </body>
 </html>
