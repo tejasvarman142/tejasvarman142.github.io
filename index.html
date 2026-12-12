@@ -2,87 +2,78 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>not found for no reason lololo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found</title>
   <link rel="stylesheet" href="https://unpkg.com/7.css">
   <style>
     body {
-      background: #000;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
+      align-items: center;
+      background: radial-gradient(circle at top, #1e4d3b, #0d241b);
+      display: flex;
+      justify-content: center;
       margin: 0;
-      overflow: hidden;
+      min-height: 100vh;
     }
-    body::before, body::after {
-      content: "";
-      position: fixed;
-      inset: -530px -60px 0 -60px;
-      pointer-events: none;
-      will-change: transform;
-    }
-    body::before {
-      background-image:
-        radial-gradient(2.5px 2.5px at 37px 83px, #fff, transparent),
-        radial-gradient(3px 3px at 142px 291px, #fffe, transparent),
-        radial-gradient(2px 2px at 219px 44px, #fff, transparent),
-        radial-gradient(3.5px 3.5px at 311px 387px, #fffd, transparent),
-        radial-gradient(2px 2px at 389px 163px, #fff, transparent),
-        radial-gradient(2.5px 2.5px at 441px 472px, #fffe, transparent),
-        radial-gradient(2px 2px at 95px 419px, #fff, transparent),
-        radial-gradient(3px 3px at 268px 218px, #fffd, transparent);
-      background-size: 470px 530px;
-      animation: fall1 9s linear infinite;
-    }
-    body::after {
-      background-image:
-        radial-gradient(1.5px 1.5px at 53px 119px, #fff7, transparent),
-        radial-gradient(1px 1px at 128px 341px, #fff5, transparent),
-        radial-gradient(2px 2px at 194px 67px, #fff6, transparent),
-        radial-gradient(1.5px 1.5px at 257px 273px, #fff5, transparent),
-        radial-gradient(1px 1px at 319px 184px, #fff7, transparent),
-        radial-gradient(2px 2px at 348px 389px, #fff5, transparent),
-        radial-gradient(1.5px 1.5px at 84px 231px, #fff6, transparent),
-        radial-gradient(1px 1px at 289px 29px, #fff5, transparent);
-      background-size: 370px 410px;
-      animation: fall2 16s linear infinite;
-    }
-    @keyframes fall1 {
-      0%   { transform: translate3d(0, 0, 0); }
-      50%  { transform: translate3d(25px, 265px, 0); }
-      100% { transform: translate3d(0, 530px, 0); }
-    }
-    @keyframes fall2 {
-      0%   { transform: translate3d(0, 0, 0); }
-      50%  { transform: translate3d(-25px, 205px, 0); }
-      100% { transform: translate3d(0, 410px, 0); }
-    }
-    .title-bar-controls button[aria-label=Close]:hover:before {
-      filter: hue-rotate(130deg) brightness(1.1);
-    }/* Tiny 28px close button when it's all alone (dialogs) */
-.title-bar-controls button[aria-label="Close"]:only-child {
-  width: 28px !important;
-  min-width: 28px !important;
-}
 
-/* Full 45px close button when paired with Minimize, Maximize, or both */
-.title-bar-controls:has(button[aria-label="Minimize"], button[aria-label="Maximize"]) button[aria-label="Close"] {
-  width: 45px !important;
-  min-width: 45px !important;
-}
+    /* Custom Festive Theme Overrides */
+    .festive-window {
+      --w7-w-bg: #c42b2b;
+      --w7-title-c: #146b3a;
+      --w7-wct_close-bg: linear-gradient(#6ec488, #2e8b57 50%, #146b3a 50%);
+      color: #1f2937;
+      max-width: 450px;
+      width: 90%;
+    }
+
+    /* Fix close button hover/active states to match the custom green theme */
+    .festive-window .title-bar-controls button[aria-label="Close"]:hover:before {
+      background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAKCAYAAABi8KSDAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACUSURBVHgBlZFNCoQwDIVbmRvOMHOAAd0K/uDGlYKiCG4VPICi9yu0oCSQoFUXFtKEl6+voZXvr7sKay1TL690FOexY+Hz87i2decOuDKQsNGVe8AGYTRJIh0Y+orBvxszCPllOymlxN06jNE26Qnwg4zdHQLrMhFaawwAqAadDPE1ijwUxhiMKCmxCZk06OMYTz5lAx3xWDeXkLNAAAAAAElFTkSuQmCC") no-repeat 50%, 
+                  var(--w7-wct-bg), 
+                  linear-gradient(#8ee6a8, #3cb371 50%, #1e824c 50%) !important;
+      box-shadow: 0 0 7px 3px #6ec488, var(--w7-wct-sd) !important;
+    }
+
+    .festive-window .title-bar-controls button[aria-label="Close"]:active:before {
+      background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAKCAYAAABi8KSDAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACUSURBVHgBlZFNCoQwDIVbmRvOMHOAAd0K/uDGlYKiCG4VPICi9yu0oCSQoFUXFtKEl6+voZXvr7sKay1TL690FOexY+Hz87i2decOuDKQsNGVe8AGYTRJIh0Y+orBvxszCPllOymlxN06jNE26Qnwg4zdHQLrMhFaawwAqAadDPE1ijwUxhiMKCmxCZk06OMYTz5lAx3xWDeXkLNAAAAAAElFTkSuQmCC") no-repeat 50%, 
+                  var(--w7-wct-bg), 
+                  linear-gradient(#529c68, #226b42 50%, #0e4a28 50%) !important;
+    }
+
+    /* Solo close button sizing */
+    .title-bar-controls button[aria-label="Close"]:only-child {
+      min-width: 28px !important;
+      width: 28px !important;
+    }
+
+    /* Full 45px close button when paired */
+    .title-bar-controls:has(button[aria-label="Minimize"], button[aria-label="Maximize"]) button[aria-label="Close"] {
+      min-width: 45px !important;
+      width: 45px !important;
+    }
+
+    .dialog-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
   </style>
 </head>
 <body>
-  <div class="window glass active" style="max-width: 450px; --w7-w-bg: #c42b2b; --w7-title-c: #146b3a; --w7-wct_close-bg: linear-gradient(#6ec488, #2e8b57 50%, #146b3a 50%); color: #146b3a;">
+  <div class="window glass active festive-window">
     <div class="title-bar">
-      <div class="title-bar-text">balls</div>
+      <div class="title-bar-text">Windows Explorer</div>
       <div class="title-bar-controls">
-        <button aria-label="Close"></button>
+        <button aria-label="Close" onclick="window.history.back()"></button>
       </div>
     </div>
     <div class="window-body has-space">
-      <h2 class="instruction instruction-primary"></h2>
-      <p></p>
+      <h2 class="instruction instruction-primary" style="margin-bottom: 8px;">Error 404: Page not found</h2>
+      <p style="margin-top: 0;">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
     </div>
+    <footer class="window-footer dialog-actions">
+      <button class="default" onclick="window.location.href='/'">Go Home</button>
+      <button onclick="window.history.back()">Cancel</button>
+    </footer>
   </div>
 </body>
 </html>
