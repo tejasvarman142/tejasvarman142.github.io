@@ -14,93 +14,7 @@ body {
   justify-content: center;
   align-items: center;
 }
-
-    /* Webdows Glass Taskbar */
-    #taskbar {
-      -webkit-backdrop-filter: blur(3px);
-      backdrop-filter: blur(3px);
-      height: 29px;
-      border-top: 1px solid rgba(0, 0, 0, .5);
-      box-shadow: inset 0px 1px 0px rgba(255, 255, 255, .4);
-      background-image: repeating-linear-gradient(65deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.1) 42%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.1) 55%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0.1) 90%);
-      background-color: rgba(0, 0, 0, .5);
-      position: absolute;
-      bottom: 0px;
-      left: 0px;
-      width: 100%;
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      padding: 0 4px;
-      box-sizing: border-box;
-    }
     
-    /* Locked Taskbar State (hides Quick Launch gripper bars) */
-    #taskbar.locked .quick-launch {
-      border-left: none;
-      border-right: none;
-      padding-left: 2px;
-    }
-
-    /* Custom Image Start Button */
-    #start-btn {
-      width: 50px;
-      height: 50px;
-      margin-right: 1px;
-      background-image: url("starticon.png");
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      display: inline-block;
-      cursor: pointer;
-      transition: filter 0.15s, transform 0.15s
-      z-index: 1000;
-    }
-
-    /* Reopen buttons positioned cleanly inside taskbar */
-    .reopen-bar {
-      display: flex;
-      gap: 2px;
-    }
-
-    .reopen-btn {
-      display: inline-flex !important;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 28px;
-      min-width: 46px;
-      min-height: 28px;
-      padding: 0 !important;
-      background-color: rgba(0, 0, 0, 0.25) !important;
-      background-image:
-        url("https://webdows.belowaverage.org/webdows/resources/explorer/webdows/bglos.svg"),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 0%, transparent 100%) !important;
-      background-repeat: no-repeat, no-repeat !important;
-      background-size: 150% 100%, 100% 100% !important;
-      background-position: 0px 0px, 0px 0px !important;
-      border: 1px solid rgba(0, 0, 0, 0.55) !important;
-      box-shadow:
-        inset 0px 1px 0px rgba(255, 255, 255, 0.3),
-        inset 1px 0px 0px rgba(255, 255, 255, 0.25),
-        inset 0px -1px 0px rgba(255, 255, 255, 0.25),
-        inset -1px 0px 0px rgba(255, 255, 255, 0.25) !important;
-      border-radius: 2px !important;
-      margin-left: 2px;
-      cursor: pointer;
-    }
-
-    .reopen-btn::before,
-    .reopen-btn::after {
-      display: none !important;
-    }
-
-    .reopen-btn:hover,
-    .reopen-btn.active-tab {
-      background-color: rgba(255, 255, 255, 0.12) !important;
-      border-color: rgba(255, 255, 255, 0.45) !important;
-    }
-
 .window {
   width: fit-content;
   min-width: 220px;
@@ -135,43 +49,12 @@ body {
   </style>
 </head>
 <body>
-
-  <div id="taskbar" class="locked">
-  <a id="start-btn" title="Start"></a>
-            <!-- Quick Launch Toolbar -->
-      <div class="quick-launch">
-        <a class="ql-btn" title="Internet Explorer">
-          <img src="ie.png" alt="IE">
-        </a>
-        <a class="ql-btn" title="windows explorer" >
-          <img src="file explorer.png" alt="explorer">
-        </a>
-        <a class="ql-btn" title="WMP12" >
-          <img src="wmp.png" alt="12">
-        </a>
-      </div>
-      <div class="reopen-bar">
-        <button id="reopen-msgbox" class="reopen-btn" onclick="handleTaskbarClick('msgbox', 'reopen-msgbox')">
-          <img src="https://raw.githubusercontent.com/Visnalize/resources/main/icons/win7/Filetypes%2C%20Devices%2C%20Miscellaneous/imageres_84.ico" width="16" height="16" alt="">
-        </button>
-        <button id="reopen-gifbox" class="reopen-btn active-tab" title="ezgif" onclick="handleTaskbarClick('gifbox', 'reopen-gifbox')">
-          <img src="https://raw.githubusercontent.com/Visnalize/resources/main/icons/win7/Filetypes%2C%20Devices%2C%20Miscellaneous/imageres_15.ico" width="16" height="16" alt="">
-        </button>
-      </div>
-      <img src="Vbox_GAs.png" class="tray-icon first-tray" title="Oracle VM VirtualBox Guest Additions" alt="VBoxTray">
-      <img src="22020-16x16x32.png" class="tray-icon" title="In Background" alt="Steam">
-      <img src="22060-16x16x32.png" class="tray-icon" title="Friday Night Funkin" alt="fnfTray.exe">
-<img src="battery.png" class="tray-icon" title="100% available (plugged in)" alt="Battery">
-<img src="network.png" class="tray-icon" title="Network - Internet access" alt="Network">
-<img src="volume.png" class="tray-icon" title="Speakers: 100%" alt="Volume">
-    </div>
-  
-  <div class="window glass active" style="max-width: 450px; --w7-w-bg: #c42b2b; --w7-title-c: #146b3a; --w7-wct_close-bg: linear-gradient(#6ec488, #2e8b57 50%, #146b3a 50%); color: #146b3a;">
+  <div class="window glass active" dir="rtl" style="max-width: 450px; --w7-w-bg: #c42b2b; --w7-title-c: #146b3a; --w7-wct_close-bg: linear-gradient(#6ec488, #2e8b57 50%, #146b3a 50%); color: #146b3a;">
     <div class="title-bar">
+            <div class="title-bar-text">rtl wqindow</div>
       <div class="title-bar-controls">
         <button aria-label="Close"></button>
       </div>
-      <div class="title-bar-text">rtl wqindow</div>
     </div>
     <div class="window-body has-space">
       <h2 class="instruction instruction-primary"></h2>
