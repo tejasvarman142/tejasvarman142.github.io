@@ -103,5 +103,82 @@
     <p>wfuck7</p>
     </div>
   </div>
+  <script>
+  let topZ = 100;
+
+  function makeWindowInteractive(win) {
+    // Bring clicked window to front
+    win.addEventListener('mousedown', () => {
+      document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
+      win.classList.add('active');
+      win.style.zIndex = ++topZ;
+    });
+
+    // 1. Dragging via .title-bar
+    const titleBar = win.querySelector('.title-bar');
+    if (titleBar) {
+      titleBar.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.title-bar-controls')) return;
+        e.preventDefault();
+        const rect = win.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const offsetY = e.clientY - rect.top;
+
+        function onDrag(ev) {
+          win.style.left = (ev.clientX - offsetX) + 'px';
+          win.style.top = (ev.clientY - offsetY) + 'px';
+        }
+        function stopDrag() {
+          document.removeEventListener('mousemove', onDrag);
+          document.removeEventListener('mouseup', stopDrag);
+        }
+        document.addEventListener('mousemove', onDrag);
+        document.addEventListener('mouseup', stopDrag);
+      });
+    }
+
+    // 2. 8-Directional Resizing
+    ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se'].forEach(dir => {
+      const handle = document.createElement('div');
+      handle.className = `resize-handle resize-${dir}`;
+      win.appendChild(handle);
+
+      handle.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const rect = win.getBoundingClientRect();
+        const startX = e.clientX, startY = e.clientY;
+        const startW = rect.width, startH = rect.height;
+        const startL = rect.left, startT = rect.top;
+
+        function onResize(ev) {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (dir.includes('e')) win.style.width = Math.max(180, startW + dx) + 'px';
+          if (dir.includes('s')) win.style.height = Math.max(110, startH + dy) + 'px';
+          if (dir.includes('w')) {
+            const newW = Math.max(180, startW - dx);
+            win.style.width = newW + 'px';
+            win.style.left = (startL + (startW - newW)) + 'px';
+          }
+          if (dir.includes('n')) {
+            const newH = Math.max(110, startH - dy);
+            win.style.height = newH + 'px';
+            win.style.top = (startT + (startH - newH)) + 'px';
+          }
+        }
+        function stopResize() {
+          document.removeEventListener('mousemove', onResize);
+          document.removeEventListener('mouseup', stopResize);
+        }
+        document.addEventListener('mousemove', onResize);
+        document.addEventListener('mouseup', stopResize);
+      });
+    });
+  }
+
+  // Automatically enable on all existing .window elements
+  document.querySelectorAll('.window').forEach(makeWindowInteractive);
+</script>
 </body>
 </html>
