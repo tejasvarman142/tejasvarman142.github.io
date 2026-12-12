@@ -1,200 +1,90 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nano7 X64</title>
+  <title>not found for no reason lololo</title>
   <link rel="stylesheet" href="https://unpkg.com/7.css">
-  <link rel="icon" type="image/png" href="https://tejasvarman142.neocities.org/favicon.png">
-
   <style>
-    /* Monitor Base Framing */
-    body, html {
+    body {
+      background: #000;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
       margin: 0;
-      padding: 0;
-      height: 100vh;
-      width: 100vw;
-      background-color: #111; 
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: "Cool Jazz", sans-serif;
       overflow: hidden;
     }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: -530px -60px 0 -60px;
+      pointer-events: none;
+      will-change: transform;
+    }
+    body::before {
+      background-image:
+        radial-gradient(2.5px 2.5px at 37px 83px, #fff, transparent),
+        radial-gradient(3px 3px at 142px 291px, #fffe, transparent),
+        radial-gradient(2px 2px at 219px 44px, #fff, transparent),
+        radial-gradient(3.5px 3.5px at 311px 387px, #fffd, transparent),
+        radial-gradient(2px 2px at 389px 163px, #fff, transparent),
+        radial-gradient(2.5px 2.5px at 441px 472px, #fffe, transparent),
+        radial-gradient(2px 2px at 95px 419px, #fff, transparent),
+        radial-gradient(3px 3px at 268px 218px, #fffd, transparent);
+      background-size: 470px 530px;
+      animation: fall1 9s linear infinite;
+    }
+    body::after {
+      background-image:
+        radial-gradient(1.5px 1.5px at 53px 119px, #fff7, transparent),
+        radial-gradient(1px 1px at 128px 341px, #fff5, transparent),
+        radial-gradient(2px 2px at 194px 67px, #fff6, transparent),
+        radial-gradient(1.5px 1.5px at 257px 273px, #fff5, transparent),
+        radial-gradient(1px 1px at 319px 184px, #fff7, transparent),
+        radial-gradient(2px 2px at 348px 389px, #fff5, transparent),
+        radial-gradient(1.5px 1.5px at 84px 231px, #fff6, transparent),
+        radial-gradient(1px 1px at 289px 29px, #fff5, transparent);
+      background-size: 370px 410px;
+      animation: fall2 16s linear infinite;
+    }
+    @keyframes fall1 {
+      0%   { transform: translate3d(0, 0, 0); }
+      50%  { transform: translate3d(25px, 265px, 0); }
+      100% { transform: translate3d(0, 530px, 0); }
+    }
+    @keyframes fall2 {
+      0%   { transform: translate3d(0, 0, 0); }
+      50%  { transform: translate3d(-25px, 205px, 0); }
+      100% { transform: translate3d(0, 410px, 0); }
+    }
+    .title-bar-controls button[aria-label=Close]:hover:before {
+      filter: hue-rotate(130deg) brightness(1.1);
+    }/* Tiny 28px close button when it's all alone (dialogs) */
+.title-bar-controls button[aria-label="Close"]:only-child {
+  width: 28px !important;
+  min-width: 28px !important;
+}
 
-    /* Fixed 800x600 Display Box */
-    #screen-resolution-box {
-      width: 800px;
-      height: 600px;
-      position: relative;
-      background-color: #222;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); 
-      overflow: hidden;
-    }
-
-    #login-screen {
-      width: 100%;
-      height: 100%;
-      background-image: url('https://tejasvarman142.neocities.org/bubbles.png');
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      color: white;
-    }
-
-    .login-container {
-      margin-top: auto;
-      margin-bottom: auto;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .username {
-      font-size: 22px;
-      font-weight: 300;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
-      margin-bottom: 15px;
-    }
-
-    .input-wrapper {
-      display: flex;
-      align-items: center;
-      background: white;
-      border: 1px solid #a0a0a0;
-      border-radius: 3px;
-      padding: 2px;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
-      width: 220px;
-      margin-bottom: 15px;
-    }
-
-    .password-input {
-      border: none;
-      outline: none;
-      width: 100%;
-      padding: 4px 6px;
-      font-size: 14px;
-      color: black;
-    }
-
-    .login-submit-btn {
-      background: linear-gradient(to bottom, #5da0df, #2157a6);
-      border: 1px solid #1a4481;
-      border-radius: 3px;
-      color: white;
-      width: 24px;
-      height: 24px;
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 14px;
-    }
-
-    /* Switch User Link Styling */
-    .switch-user-link {
-      color: #000000;
-      font-size: 12px;
-      text-decoration: none;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-      cursor: pointer;
-      background: rgba(255,255,255,0.1);
-      padding: 4px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.2);
-      transition: background 0.2s;
-    }
-    
-    .switch-user-link:hover {
-      background: rgba(255,255,255,0.25);
-      color: white;
-    }
-
-    .win7-branding {
-      margin-bottom: 40px;
-      text-align: center;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
-    }
-    .win7-branding h1 { font-size: 28px; margin: 0; font-weight: normal; }
+/* Full 45px close button when paired with Minimize, Maximize, or both */
+.title-bar-controls:has(button[aria-label="Minimize"], button[aria-label="Maximize"]) button[aria-label="Close"] {
+  width: 45px !important;
+  min-width: 45px !important;
+}
   </style>
 </head>
 <body>
-
-  <div id="screen-resolution-box">
-    <div id="login-screen">
-      
-      <div class="login-container">
-        <!-- Unified Avatar Box -->
-        <div style="position: relative; width: 126px; height: 126px; margin: 0 auto 15px auto;">
-          <img src="https://tejasvarman142.neocities.org/border.png" alt="Profile Frame" style="width: 126px; height: 126px; position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none;">
-          <!-- Profile Pic changes via JavaScript -->
-          <img id="user-avatar" src="https://lh3.googleusercontent.com/a/ACg8ocKt4czgd7AgTKx6o-KQif0fgAUT4fS_8LAjTZL7GyPFwbTBsZ5a=s288-c-no" alt="User Icon" style="width: 90px; height: 90px; position: absolute; top: 18px; left: 18px; z-index: 1; border-radius: 4px; object-fit: cover;">
-        </div>
-
-        <!-- Username Header -->
-        <div id="username-display" class="username">tejas</div>
-
-        <!-- Form Elements -->
-        <form onsubmit="loginRedirect(event)">
-          <div class="input-wrapper">
-            <input type="password" class="password-input" placeholder="Password" autofocus>
-            <button type="submit" class="login-submit-btn">➔</button>
-          </div>
-        </form>
-
-        <!-- The Switch User Mechanism Toggle Button -->
-        <div class="switch-user-link" onclick="swapUserProfiles()">Switch User</div>
-      </div>
-
-      <div class="win7-branding">
-        <h1>Windows 7</h1>
-        <p>Ultimate</p>
+  <div class="window glass active" style="max-width: 450px; --w7-w-bg: #c42b2b; --w7-title-c: #146b3a; --w7-wct_close-bg: linear-gradient(#6ec488, #2e8b57 50%, #146b3a 50%); color: #146b3a;">
+    <div class="title-bar">
+      <div class="title-bar-text">OH NOES!</div>
+      <div class="title-bar-controls">
+        <button aria-label="Close"></button>
       </div>
     </div>
+    <div class="window-body has-space">
+    <img src="https://raw.githubusercontent.com/Visnalize/resources/main/icons/win7/Tasks/DxpTaskSync_61.ico" alt="Icon" width="32" height="32" style="flex-shrink: 0;">
+      <h2 class="instruction instruction-primary">OH NOES!</h2>
+      <p>you have stumbled accross something you dont wanna know. so please close this tab or click the bac button to never see tis screen again.</p>
+      <img src="https://static.wikia.nocookie.net/roblox/images/4/4a/OH_NOES.png/revision/latest?cb=20111228145107" alt="OH NOES" style="display: block; width: 100%; border: 1px solid #8e8f8f;">
+    </div>
   </div>
-
-  <script>
-    // Database holding both of your system user states
-    const users = {
-      tejas: {
-        name: "tejas",
-        avatar: "https://lh3.googleusercontent.com/a/ACg8ocKt4czgd7AgTKx6o-KQif0fgAUT4fS_8LAjTZL7GyPFwbTBsZ5a=s288-c-no"
-      },
-      sister: {
-        name: "Nano7",
-        avatar: "https://tejasvarman142.neocities.org/favicon.png" // Uses Penelope the hard hat cat!
-      }
-    };
-
-    let currentUser = "tejas";
-
-    function swapUserProfiles() {
-      const avatarImg = document.getElementById('user-avatar');
-      const nameDisplay = document.getElementById('username-display');
-      
-      // Toggle back and forth between states
-      if (currentUser === "tejas") {
-        currentUser = "sister";
-        nameDisplay.textContent = users.sister.name;
-        avatarImg.src = users.sister.avatar;
-      } else {
-        currentUser = "tejas";
-        nameDisplay.textContent = users.tejas.name;
-        avatarImg.src = users.tejas.avatar;
-      }
-    }
-
-    function loginRedirect(event) {
-      event.preventDefault(); 
-      // Directs to the desktop workspace environment
-      window.location.href = 'desktop.html'; 
-    }
-  </script>
-
 </body>
 </html>
